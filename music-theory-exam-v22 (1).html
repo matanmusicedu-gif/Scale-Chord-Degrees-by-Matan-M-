@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>הדמיית שאלות לבגרות בתורת המוזיקה (שאלות ליבה)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1d60b5;--blue-l:#dbeafe;--blue-m:#93c5fd;
+  --yellow:#fef08a;--yellow-d:#ca8a04;
+  --ink:#111827;--gray:#6b7280;--border:#d1d5db;
+  --bg:#f3f4f6;--white:#fff;
+  --green:#15803d;--red:#b91c1c;
+  --ans:#eff6ff;--ans-b:#3b82f6;
+  --header:#1e3a5f;
+}
+
+
+/* Play button */
+.play-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;background:#0f766e;color:#fff;border:none;border-radius:20px;font-family:inherit;font-size:0.8rem;font-weight:700;cursor:pointer;transition:all .15s;margin-top:6px}
+.play-btn:hover{background:#0d9488;transform:scale(1.04)}
+.play-btn:active{transform:scale(0.97)}
+.play-btn.playing{background:#dc2626;animation:pulse .5s infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.7}}
+
+/* iOS Safari fixes */
+body{-webkit-text-size-adjust:100%;-webkit-overflow-scrolling:touch}
+.q-panel{-webkit-overflow-scrolling:touch}
+
+body{font-family:'Noto Serif Hebrew',serif;background:var(--bg);color:var(--ink);direction:rtl;min-height:100vh;display:flex;flex-direction:column;font-size:14px}
+
+/* TOP */
+.top-bar{background:var(--header);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:3px solid var(--blue);flex-shrink:0}
+.top-title{font-size:1rem;font-weight:700;line-height:1.4}
+.top-sub{font-size:0.75rem;color:#93c5fd;margin-top:2px}
+.student-field{font-size:0.78rem;color:#93c5fd;text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.student-field label{white-space:nowrap}
+.student-field input{background:transparent;border:none;border-bottom:1px solid #93c5fd;color:#e0f2fe;font-family:inherit;font-size:0.78rem;width:130px;outline:none;padding:1px 4px}
+.student-field input::placeholder{color:#64748b}
+
+/* Q BAR */
+.q-bar{background:#fff;border-bottom:2px solid var(--blue);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.q-bar-title{font-size:1rem;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:8px}
+.q-badge{background:var(--yellow);color:var(--yellow-d);font-size:0.72rem;font-weight:700;padding:2px 10px;border-radius:12px;border:1px solid #fbbf24}
+.pts-badge{font-size:0.72rem;background:var(--blue-l);color:var(--blue);padding:3px 10px;border-radius:12px;font-weight:700}
+
+/* LAYOUT */
+.exam-layout{flex:1;overflow:hidden;display:flex}
+.q-panel{flex:1;overflow-y:auto;padding:20px;background:#f9fafb}
+.exam-page{display:none}.exam-page.active{display:block}
+.instr{font-size:0.9rem;line-height:1.75;color:#1f2937;margin-bottom:14px}
+
+/* SUB-QUESTION */
+.sub-q{border:1px solid var(--border);border-radius:6px;margin-bottom:20px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sub-q-head{background:#f1f5f9;padding:8px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);font-size:0.85rem;font-weight:700}
+.sub-ltr{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0}
+.pts-sm{color:var(--gray);font-size:0.7rem;font-weight:400;margin-right:auto}
+.sub-q-body{padding:14px}
+
+/* TASK */
+.task{border:1px solid #e5e7eb;border-radius:6px;padding:12px;margin-bottom:14px;background:#fafafa}
+.task-num{font-size:0.75rem;font-weight:700;color:var(--gray);margin-bottom:4px}
+.task-title{font-size:0.88rem;font-weight:700;margin-bottom:8px;color:var(--ink);line-height:1.5}
+
+/* INVERSION BOX */
+.inv-box{background:#fffbeb;border:1px solid #fde68a;border-radius:5px;padding:8px 12px;margin-bottom:12px;font-size:0.8rem;color:#92400e;line-height:1.7}
+.inv-box b{color:#78350f}
+
+/* ANSWER AREA */
+.ans-area{background:var(--ans);border:2px solid var(--ans-b);border-radius:6px;padding:10px}
+.ans-lbl{font-size:0.65rem;font-weight:700;color:var(--ans-b);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+
+/* ── NOTE INPUT ──────────────────────────────────────── */
+.ni-wrap{margin-bottom:8px}
+.ni-row{display:flex;align-items:center;gap:4px;margin-bottom:5px;flex-wrap:wrap;direction:ltr}
+.ni-label{font-size:0.65rem;font-weight:700;color:var(--gray);width:44px;direction:rtl;text-align:right;flex-shrink:0}
+.lbtn{width:30px;height:30px;border-radius:4px;border:1px solid #94a3b8;background:#fff;font-size:0.88rem;font-weight:700;cursor:pointer;color:#1e293b;transition:all .1s;font-family:'Times New Roman',serif}
+.lbtn:hover,.lbtn.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.abtn{padding:3px 9px;border-radius:4px;border:1px solid #94a3b8;background:#fff;font-size:0.95rem;font-weight:700;cursor:pointer;color:#374151;transition:all .1s;font-family:'Times New Roman',serif}
+.abtn:hover{background:#475569;color:#fff}
+.abtn.active{background:#1e293b;color:#fff;border-color:#1e293b}
+.abtn.sharp{color:#b45309}.abtn.sharp.active{background:#b45309;border-color:#b45309}
+.abtn.flat{color:#7c3aed}.abtn.flat.active{background:#7c3aed;border-color:#7c3aed}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;direction:ltr;min-height:26px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:2px;background:#e0f2fe;border:1.5px solid #0ea5e9;border-radius:16px;padding:2px 6px 2px 8px;font-size:0.82rem;font-weight:700;color:#0c4a6e;font-family:'Times New Roman',serif}
+.chip-name{min-width:18px;text-align:center}
+.chip-oct{font-size:0.6rem;color:#0369a1;font-family:monospace;line-height:1}
+.chip-up,.chip-dn{width:15px;height:15px;border-radius:3px;border:none;cursor:pointer;font-size:0.6rem;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;line-height:1}
+.chip-up{background:#bae6fd;color:#0369a1}.chip-up:hover{background:#0369a1;color:#fff}
+.chip-dn{background:#bae6fd;color:#0369a1}.chip-dn:hover{background:#0369a1;color:#fff}
+.chip-del{width:15px;height:15px;border-radius:50%;border:none;cursor:pointer;background:#fecdd3;color:#be123c;font-size:0.65rem;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.chip-del:hover{background:#be123c;color:#fff}
+.chip-empty{font-size:0.75rem;color:#94a3b8;font-style:italic}
+
+/* Action row */
+.ni-actions{display:flex;gap:5px;align-items:center;direction:ltr;flex-wrap:wrap;margin-top:4px}
+.ubtn{padding:3px 10px;border-radius:12px;border:1px solid #fca5a5;background:#fee2e2;font-size:0.72rem;font-weight:700;cursor:pointer;color:#991b1b;font-family:inherit}
+.ubtn:hover{background:#991b1b;color:#fff}
+.cbtn{padding:3px 10px;border-radius:12px;border:1px solid var(--border);background:#f1f5f9;font-size:0.72rem;font-weight:700;cursor:pointer;color:var(--gray);font-family:inherit}
+.cbtn:hover{background:#475569;color:#fff}
+
+/* ── STAFF ──────────────────────────────────────────── */
+.staff-outer{width:100%;background:#fff;border-radius:4px;border:1px solid #e5e7eb;overflow:hidden;margin-top:8px}
+.staff-svg{display:block;width:100%;height:auto}
+
+/* ── TABLE ──────────────────────────────────────────── */
+.dtable{width:100%;border-collapse:collapse;font-size:0.78rem;direction:ltr;margin:10px 0}
+.dtable th,.dtable td{border:1px solid var(--border);padding:5px 4px;text-align:center;vertical-align:middle;min-width:44px}
+.dtable th{background:#f1f5f9;font-weight:700;font-size:0.75rem}
+.rh{font-size:0.88rem;font-weight:700;color:var(--blue)}
+.ex-row td{background:#f0fdf4}
+.ex-rl{background:#bbf7d0!important;color:#14532d;font-weight:700;direction:rtl;text-align:right;padding:5px 6px!important;font-size:0.73rem}
+.ce{font-size:0.78rem;font-weight:700;color:#1f2937}
+.cq{font-size:0.62rem;color:var(--gray);display:block}
+.hint-cell{background:#fffbeb!important;border:2px solid #f59e0b!important}
+.hc{font-size:0.82rem;font-weight:700;color:#b45309}
+.hs{font-size:0.6rem;color:#d97706;display:block}
+.a-cell{background:var(--ans)!important;border:1.5px solid var(--ans-b)!important;padding:2px!important}
+.a-cell input{width:100%;border:none;background:transparent;text-align:center;font-family:'Noto Serif Hebrew',serif;font-size:0.78rem;color:var(--ink);outline:none;padding:2px 1px}
+.a-cell input:focus{background:rgba(59,130,246,.06)}
+.rn-inp{width:100%;border:none;background:transparent;font-family:inherit;font-size:0.73rem;font-weight:700;color:var(--blue);outline:none;direction:rtl}
+.rl-a{background:var(--blue-l)!important;border:1.5px solid var(--ans-b)!important;direction:rtl;text-align:right;padding:4px 6px!important}
+
+/* MC */
+.mc-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.mc-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 13px;border:1.5px solid var(--border);border-radius:6px;cursor:pointer;background:#fff;text-align:right;font-family:inherit;font-size:0.87rem;color:var(--ink);transition:all .12s;line-height:1.5}
+.mc-opt:hover{border-color:var(--blue);background:var(--blue-l)}
+.mc-opt.selected{border-color:var(--blue);background:var(--blue-l)}
+.mc-opt.correct{border-color:var(--green);background:#dcfce7}
+.mc-opt.wrong{border-color:var(--red);background:#fee2e2}
+.mc-bdg{width:23px;height:23px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;color:var(--gray);flex-shrink:0;margin-top:1px}
+.mc-opt.selected .mc-bdg{background:var(--blue);color:#fff}
+
+/* CHECK */
+.chk-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chk-btn{padding:7px 20px;background:var(--header);color:#fff;border:none;border-radius:5px;font-family:inherit;font-size:0.85rem;font-weight:700;cursor:pointer;transition:background .12s}
+.chk-btn:hover{background:var(--blue)}
+.fb{font-size:0.82rem;padding:7px 11px;border-radius:5px;display:none;line-height:1.5;flex:1}
+.fb.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;display:block}
+.fb.err{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;display:block}
+.fb.info{background:var(--blue-l);color:#1e40af;border:1px solid var(--blue-m);display:block}
+.fb.partial{background:#dbeafe;color:#1e40af;border:2px solid #3b82f6;display:block}
+
+/* NAV */
+.bot-nav{background:#1e293b;border-top:2px solid var(--blue);display:flex;align-items:stretch;flex-shrink:0}
+.nav-arr{padding:0 13px;background:transparent;border:none;color:#94a3b8;cursor:pointer;font-size:1.3rem;flex-shrink:0}
+.nav-arr:hover{color:#fff;background:rgba(59,130,246,.2)}
+.nav-wrap{display:flex;flex:1;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3b82f6 transparent}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 11px;cursor:pointer;border-bottom:3px solid transparent;transition:all .12s;flex-shrink:0;min-width:68px}
+.nav-item:hover{background:rgba(59,130,246,.1)}
+.nav-item.active{border-bottom-color:#3b82f6;background:rgba(59,130,246,.15)}
+.nav-item.done{border-bottom-color:#22c55e}
+.nav-num{font-size:0.62rem;color:#64748b;font-weight:700}
+.nav-name{font-size:0.65rem;color:#94a3b8}
+.nav-item.active .nav-num{color:#93c5fd}
+.nav-item.active .nav-name{color:#cbd5e1}
+.nav-mini{width:54px;height:25px}
+
+/* SUBMIT / PDF */
+.submit-card{background:#fff;border:2px solid var(--blue);border-radius:8px;padding:26px;text-align:center}
+.big-btn{padding:11px 40px;background:var(--header);color:#fff;border:none;border-radius:7px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(30,58,95,.25);transition:all .15s;margin:6px}
+.big-btn:hover{background:var(--blue);transform:translateY(-1px)}
+.pdf-btn{background:#15803d;box-shadow:0 4px 12px rgba(21,128,61,.25)}
+.pdf-btn:hover{background:#166534}
+
+/* ── PRINT STYLES ──────────────────────────────────── */
+@media print{
+  .top-bar,.q-bar,.bot-nav,.chk-btn,.ubtn,.cbtn,.ni-row,.ni-actions,
+  .nav-arr,.nav-wrap,.task-num,.inv-box,.ans-lbl{display:none!important}
+  .exam-layout{overflow:visible!important;display:block!important}
+  .q-panel{overflow:visible!important;padding:0!important}
+  .exam-page{display:block!important}
+  .sub-q{page-break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+  .staff-outer{border:1px solid #aaa}
+  body{font-size:12px}
+  .ans-area{border:1px solid #93c5fd;background:#f0f9ff}
+  .task{background:#fff;border:1px solid #ddd}
+  h1.print-title{display:block!important;font-size:15px;font-weight:700;margin-bottom:12px;text-align:center;border-bottom:2px solid #1d60b5;padding-bottom:8px}
+  .print-student{display:block!important;font-size:12px;margin-bottom:16px;color:#374151}
+}
+h1.print-title,.print-student{display:none}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div>
+    <div class="top-title">הדמיית שאלות לבגרות בתורת המוזיקה (שאלות ליבה)</div>
+    <div class="top-sub">פרק ב׳: תיאוריה — אקורדים כדרגות בסולם &nbsp;·&nbsp; ענו על כל השאלות</div>
+  </div>
+  <div class="student-field">
+    <label>שם: <input type="text" id="s-name" placeholder="שם מלא" dir="rtl"></label>
+    <label>כיתה: <input type="text" id="s-class" placeholder="כיתה" dir="rtl" style="width:60px"></label>
+  </div>
+</div>
+
+<div class="q-bar">
+  <div class="q-bar-title">
+    <span class="q-badge" id="q-badge">שאלה 7</span>
+    <span id="q-bar-text">כתיבת אקורדים כדרגות בסולם</span>
+  </div>
+  <div class="pts-badge" id="q-pts">14 נקודות</div>
+</div>
+
+<div class="exam-layout">
+<div class="q-panel" id="q-panel">
+
+<!-- print-only header -->
+<h1 class="print-title">הדמיית שאלות לבגרות בתורת המוזיקה (שאלות ליבה)</h1>
+<div class="print-student" id="print-student-info"></div>
+
+<!-- PAGE 0: שאלה 7 -->
+<div class="exam-page active" data-page="0" data-q="7" data-title="כתיבת אקורדים כדרגות בסולם" data-pts="14">
+  <div class="inv-box">
+    <b>תזכורת סימוני היפוך:</b> &nbsp;
+    <b>I</b> = מצב שורש &nbsp;|&nbsp; <b>I⁶</b> = סקסטאקורד (היפוך ראשון) &nbsp;|&nbsp; <b>I⁶⁄₄</b> = קוורטסקסט (היפוך שני)<br>
+    השתמשו בחצי ▲▼ שעל כל צליל כדי לשנות את האוקטבה (המיקום על החמשה).
+  </div>
+  <div id="tasks-container"></div>
+</div>
+
+<!-- PAGE 1: שאלה 8 - Table -->
+<div class="exam-page" data-page="1" data-q="8" data-title="טבלת דרגות בסולם" data-pts="9">
+  <p class="instr">
+    בכל שורה ניתן <b>נתון אחד</b> (מסומן בצהוב). מצאו את שם הסולם, ומלאו את כל הדרגות החסרות.
+  </p>
+  <div class="sub-q">
+    <div class="sub-q-head">
+      <span class="sub-ltr">א</span>
+      השלימו את הטבלה — הסיקו את הסולם מהנתון הנתון בכל שורה
+      <span class="pts-sm">9 נקודות</span>
+    </div>
+    <div class="sub-q-body">
+      <div style="overflow-x:auto">
+      <table class="dtable">
+        <thead>
+          <tr>
+            <th style="min-width:72px;direction:rtl">שם הסולם</th>
+            <th><span class="rh">I</span></th>
+            <th><span class="rh">II</span></th>
+            <th><span class="rh">III</span></th>
+            <th><span class="rh">IV</span></th>
+            <th><span class="rh">V</span></th>
+            <th style="background:#fef9c3"><span class="rh" style="color:#b45309">V⁷ ✦</span></th>
+            <th><span class="rh">VI</span></th>
+            <th><span class="rh">VII</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Example: F Major -->
+          <tr class="ex-row">
+            <td class="ex-rl">דוגמה<br><small>F מז׳ור</small></td>
+            <td><span class="ce">F</span><span class="cq">מג׳ור</span></td>
+            <td><span class="ce">Gm</span><span class="cq">מינור</span></td>
+            <td><span class="ce">Am</span><span class="cq">מינור</span></td>
+            <td><span class="ce">B♭</span><span class="cq">מג׳ור</span></td>
+            <td><span class="ce">C</span><span class="cq">מג׳ור</span></td>
+            <td class="hint-cell"><span class="ce">C⁷</span><span class="cq">דומיננטי</span></td>
+            <td><span class="ce">Dm</span><span class="cq">מינור</span></td>
+            <td><span class="ce">E°</span><span class="cq">מוקטן</span></td>
+          </tr>
+          <!-- Row A: V7=D7 → G Major -->
+          <tr>
+            <td class="rl-a"><input type="text" class="rn-inp" id="rA-n" placeholder="שם הסולם…"></td>
+            <td class="a-cell"><input type="text" id="rA-1" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rA-2" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rA-3" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rA-4" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rA-5" autocomplete="off"></td>
+            <td class="hint-cell"><span class="hc">D⁷</span><span class="hs">נתון (V⁷)</span></td>
+            <td class="a-cell"><input type="text" id="rA-7" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rA-8" autocomplete="off"></td>
+          </tr>
+          <!-- Row B: IV=B (B Major) → F# Major -->
+          <tr>
+            <td class="rl-a"><input type="text" class="rn-inp" id="rB-n" placeholder="שם הסולם…"></td>
+            <td class="a-cell"><input type="text" id="rB-1" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rB-2" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rB-3" autocomplete="off"></td>
+            <td class="hint-cell"><span class="hc">B</span><span class="hs">נתון (IV = BM)</span></td>
+            <td class="a-cell"><input type="text" id="rB-5" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rB-6" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rB-7" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rB-8" autocomplete="off"></td>
+          </tr>
+          <!-- Row C: VII°=F#dim → G Major -->
+          <tr>
+            <td class="rl-a"><input type="text" class="rn-inp" id="rC-n" placeholder="שם הסולם…"></td>
+            <td class="a-cell"><input type="text" id="rC-1" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-2" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-3" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-4" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-5" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-6" autocomplete="off"></td>
+            <td class="a-cell"><input type="text" id="rC-7" autocomplete="off"></td>
+            <td class="hint-cell"><span class="hc">F♯°</span><span class="hs">נתון (VII°)</span></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="chk-row">
+        <button class="chk-btn" onclick="saveTable()">שמרו תשובות</button>
+        <div class="fb" id="fb-table"></div>
+      </div>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-size:0.78rem;color:var(--gray);user-select:none">▶ תשובות (למורה בלבד)</summary>
+        <div style="background:#f1f5f9;border-radius:6px;padding:10px;margin-top:6px;font-size:0.78rem;line-height:1.9;direction:ltr;font-family:monospace;color:#374151">
+          <b>שורה א (V⁷=D⁷ → G Major):</b> G | Am | Bm | C | D | D⁷ | Em | F♯°<br>
+          <b>שורה ב (IV=B → F♯ Major):</b> F♯ | G♯m | A♯m | B | C♯ | C♯⁷ | D♯m | E♯°<br>
+          <b>שורה ג (VII°=F♯° → G Major):</b> G | Am | Bm | C | D | D⁷ | Em | F♯°
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: שאלה 9 -->
+<div class="exam-page" data-page="2" data-q="9" data-title="ניתוח הרמוני" data-pts="8">
+  <p class="instr">זהו דרגות, ציינו היפוכים כשנדרש, והסבירו את הפונקציה ההרמונית.</p>
+
+  <div class="sub-q">
+    <div class="sub-q-head"><span class="sub-ltr">א</span>ניתוח רצף<span class="pts-sm">3 נקודות</span></div>
+    <div class="sub-q-body">
+      <p style="font-size:0.87rem;line-height:1.7;margin-bottom:8px">הרצף <strong>Dm – G⁷ – C</strong> בסולם C Major — מהו הניתוח הנכון?</p>
+      <div class="mc-list">
+        <button class="mc-opt" data-val="a" onclick="selMC(this,'q9a')"><span class="mc-bdg">א</span>ii – V⁷ – I &nbsp;(קדנצה אותנטית עם סופר-טוניקה)</button>
+        <button class="mc-opt" data-val="b" onclick="selMC(this,'q9a')"><span class="mc-bdg">ב</span>IV – V⁷ – I &nbsp;(קדנצה אותנטית מושלמת)</button>
+        <button class="mc-opt" data-val="c" onclick="selMC(this,'q9a')"><span class="mc-bdg">ג</span>vi – V⁷ – I &nbsp;(תנועה מדיאנטית)</button>
+        <button class="mc-opt" data-val="d" onclick="selMC(this,'q9a')"><span class="mc-bdg">ד</span>ii⁶ – V⁷ – I &nbsp;(עם היפוך ראשון)</button>
+      </div>
+      <div class="chk-row">
+        <button class="chk-btn" onclick="chkMC('q9a','a','Dm=ii, G⁷=V⁷, C=I. רצף ii–V–I קלאסי — יסוד ההרמוניה הטונלית ובג׳אז.')">בדקו</button>
+        <div class="fb" id="fb-q9a"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-q">
+    <div class="sub-q-head"><span class="sub-ltr">ב</span>אקורד שאול<span class="pts-sm">2 נקודות</span></div>
+    <div class="sub-q-body">
+      <p style="font-size:0.87rem;line-height:1.7;margin-bottom:8px">ברצף <strong>C – F – A♭ – G</strong> בסולם C Major — A♭ הוא אקורד שאול. מאיזה סולם?</p>
+      <div class="mc-list">
+        <button class="mc-opt" data-val="a" onclick="selMC(this,'q9b')"><span class="mc-bdg">א</span>שאול מסולם C מינור טבעי — הדרגה ♭VI</button>
+        <button class="mc-opt" data-val="b" onclick="selMC(this,'q9b')"><span class="mc-bdg">ב</span>שאול מסולם G מינור — הדרגה ♭II</button>
+        <button class="mc-opt" data-val="c" onclick="selMC(this,'q9b')"><span class="mc-bdg">ג</span>אינו שאול — קיים בסולם C מג׳ור</button>
+        <button class="mc-opt" data-val="d" onclick="selMC(this,'q9b')"><span class="mc-bdg">ד</span>שאול מסולם F מג׳ור</button>
+      </div>
+      <div class="chk-row">
+        <button class="chk-btn" onclick="chkMC('q9b','a','A♭ = ♭VI שאול מ-C מינור טבעי (Parallel Minor Borrowing). נפוץ מאוד ב-Pop ו-Rock.')">בדקו</button>
+        <div class="fb" id="fb-q9b"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-q">
+    <div class="sub-q-head"><span class="sub-ltr">ג</span>שאלה פתוחה — טון מוביל<span class="pts-sm">3 נקודות</span></div>
+    <div class="sub-q-body">
+      <p style="font-size:0.87rem;line-height:1.7;margin-bottom:8px">הסבירו מהו <strong>טון מוביל (Leading Tone)</strong> ותפקידו. כללו דרגה רומית, שם האקורד, ולאן הוא נפתר.</p>
+      <textarea style="width:100%;min-height:90px;padding:10px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:0.9rem;resize:vertical;direction:rtl;line-height:1.7" id="open-9c" placeholder="לדוגמה: בסולם C Major, הטון המוביל הוא B (סי), חצי טון מתחת לטוניקה. הוא מופיע ב..."></textarea>
+      <div class="chk-row">
+        <button class="chk-btn" onclick="saveOpen('fb-q9c','open-9c')">שמרו תשובה</button>
+        <div class="fb" id="fb-q9c"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: Submit + PDF -->
+<div class="exam-page" data-page="3" data-q="" data-title="הגשה והורדת PDF" data-pts="">
+  <div class="submit-card">
+    <div style="font-size:1.3rem;font-weight:700;color:var(--blue);margin-bottom:8px">📩 הגשת המבחן</div>
+    <p style="font-size:0.9rem;color:var(--gray);margin-bottom:6px">בדקו שעניתם על כל השאלות לפני ההגשה.</p>
+    <div id="submit-summary" style="background:#f1f5f9;border-radius:6px;padding:12px;margin:12px 0;font-size:0.85rem;text-align:right;line-height:2"></div>
+    <button class="big-btn" onclick="doSubmit()">✅ סמנו כהוגש</button>
+    <button class="big-btn pdf-btn" onclick="doPrint()">📄 הורידו PDF להעלאה ל-Google Classroom</button>
+    <div id="submit-result" style="margin-top:14px"></div>
+  </div>
+</div>
+
+</div></div><!-- /q-panel /exam-layout -->
+
+<!-- BOTTOM NAV -->
+<div class="bot-nav">
+  <button class="nav-arr" onclick="navDir(-1)">›</button>
+  <div class="nav-wrap" id="nav-wrap"></div>
+  <button class="nav-arr" onclick="navDir(1)">‹</button>
+</div>
+
+<script>
+'use strict';
+
+// ============================================================
+//  STAFF CONSTANTS
+// ============================================================
+// 5 staff lines. Top line (F5) at y=TOP_Y, gap=GAP.
+// G4 line (2nd from bottom) = TOP_Y + 3*GAP
+// Treble clef curl sits on G4 line.
+const TOP_Y  = 30;    // y of top staff line (F5)
+const GAP    = 18;    // pixels between adjacent lines
+const SVG_H  = 160;   // total SVG height — larger for readability
+const SVG_W  = 700;   // viewBox width
+const CLEF_FS = 74;   // unused - kept for reference
+const CLEF_X  = 1;
+// Treble clef as base64 PNG (rendered via Python/FreeSerif, guaranteed cross-platform)
+// Image is 50×110 SVG units, G4 curl at 52.7% from top = G4 line in staff
+const CLEF_Y  = 82;
+const CLEF_FONT = "serif"; // fallback only
+const NOTE_START_X = 60; // first note x (after wider clef)
+const NOTE_SP = 55;       // horizontal spacing between notes
+const WNR_X   = 10;       // whole-note ellipse rx — larger
+const WNR_Y   = 7;        // whole-note ellipse ry — larger
+
+// Staff position index (half-steps from top line):
+// 0=F5(top), 1=E5, 2=D5, 3=C5, 4=B4(middle), 5=A4, 6=G4(2nd), 7=F4, 8=E4(bottom), 9=D4, 10=C4(ledger)
+// Each octave = 7 positions
+const BASE_POS = {C:10,D:9,E:8,F:7,G:6,A:5,B:4}; // default octave (4/5 split)
+
+function staffPos(letter, octaveAdj) {
+  return BASE_POS[letter] - (octaveAdj || 0) * 7;
+}
+function posY(p) { return TOP_Y + p * (GAP / 2); }
+
+// ============================================================
+//  DRAW STAFF
+// ============================================================
+function drawStaff(svgEl, notes) {
+  const ns = 'http://www.w3.org/2000/svg';
+  svgEl.setAttribute('viewBox', `0 -20 ${SVG_W} ${SVG_H + 20}`);
+  svgEl.setAttribute('preserveAspectRatio', 'xMinYMid meet');
+  svgEl.innerHTML = '';
+
+  // 5 staff lines — full width
+  for (let i = 0; i < 5; i++) {
+    const y = TOP_Y + i * GAP;
+    mkLine(svgEl, 0, y, SVG_W, y, '#2a2a2a', 1.1);
+  }
+  // Left bar line
+  mkLine(svgEl, 0.5, TOP_Y, 0.5, TOP_Y+4*GAP, '#2a2a2a', 2);
+  // Right bar line
+  mkLine(svgEl, SVG_W-0.5, TOP_Y, SVG_W-0.5, TOP_Y+4*GAP, '#2a2a2a', 2);
+
+  // Treble clef — embedded PNG, curl precisely on G4 (2nd line from bottom)
+  const clef = document.createElementNS(ns, 'image');
+  clef.setAttribute('x', '0');
+  clef.setAttribute('y', '-24');
+  clef.setAttribute('width', '50');
+  clef.setAttribute('height', String(SVG_H + 20));
+  clef.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+  clef.setAttribute('href', 'data:image/png;base64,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');
+  clef.setAttributeNS('http://www.w3.org/1999/xlink', 'href', 'data:image/png;base64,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');
+  svgEl.appendChild(clef);
+
+  if (!notes || notes.length === 0) return;
+
+  // Sort notes by staff position (top to bottom = ascending pos)
+  const sorted = notes
+    .filter(n => BASE_POS[n.letter] !== undefined)
+    .map(n => ({ ...n, pos: staffPos(n.letter, n.octaveAdj) }))
+    .sort((a, b) => a.pos - b.pos);
+
+  // Determine x offsets — offset adjacent notes (|Δpos|≤1) rightward
+  const xOff = new Array(sorted.length).fill(0);
+  for (let i = 0; i < sorted.length - 1; i++) {
+    if (Math.abs(sorted[i+1].pos - sorted[i].pos) <= 1) {
+      xOff[i+1] = WNR_X * 2 + 4;
+    }
+  }
+
+  const baseX = NOTE_START_X + 20; // center of chord slot
+
+  sorted.forEach((n, i) => {
+    const nx = baseX + xOff[i];
+    const ny = posY(n.pos);
+    drawWholeNote(svgEl, nx, ny, n.acc, n.pos);
+  });
+}
+
+function drawWholeNote(svgEl, nx, ny, acc, pos) {
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // Ledger lines
+  const ledgerPositions = [];
+  if (pos >= 10) ledgerPositions.push(10);
+  if (pos >= 12) ledgerPositions.push(12);
+  if (pos >= 14) ledgerPositions.push(14);
+  if (pos <= -2) ledgerPositions.push(-2);
+  if (pos <= -4) ledgerPositions.push(-4);
+  ledgerPositions.forEach(lp => {
+    mkLine(svgEl, nx-WNR_X-5, posY(lp), nx+WNR_X+5, posY(lp), '#2a2a2a', 1.2);
+  });
+
+  // Accidental
+  if (acc && acc !== 'n') {
+    const sym = acc === '#' ? '♯' : '♭';
+    const a = document.createElementNS(ns, 'text');
+    a.setAttribute('x', nx - WNR_X - 11);
+    a.setAttribute('y', ny + 4);
+    a.setAttribute('font-size', '17');
+    a.setAttribute('font-family', "'Times New Roman',serif");
+    a.setAttribute('fill', '#1d4ed8');
+    a.setAttribute('text-anchor', 'middle');
+    a.textContent = sym;
+    svgEl.appendChild(a);
+  }
+
+  // Whole note: open oval, slightly tilted
+  const e = document.createElementNS(ns, 'ellipse');
+  e.setAttribute('cx', nx); e.setAttribute('cy', ny);
+  e.setAttribute('rx', WNR_X); e.setAttribute('ry', WNR_Y);
+  e.setAttribute('fill', '#fff');
+  e.setAttribute('stroke', '#1d4ed8'); e.setAttribute('stroke-width', '2');
+  e.setAttribute('transform', `rotate(-16,${nx},${ny})`);
+  svgEl.appendChild(e);
+
+  // Inner hole (oval cutout to make it look like real whole note)
+  const hole = document.createElementNS(ns, 'ellipse');
+  hole.setAttribute('cx', nx); hole.setAttribute('cy', ny);
+  hole.setAttribute('rx', WNR_X - 3); hole.setAttribute('ry', WNR_Y - 2);
+  hole.setAttribute('fill', '#fff');
+  hole.setAttribute('transform', `rotate(20,${nx},${ny})`);
+  svgEl.appendChild(hole);
+
+  // Note name label (small, below)
+  const lbl = document.createElementNS(ns, 'text');
+  lbl.setAttribute('x', nx);
+  lbl.setAttribute('y', ny + 20);
+  lbl.setAttribute('text-anchor', 'middle');
+  lbl.setAttribute('font-size', '9');
+  lbl.setAttribute('fill', '#64748b');
+  lbl.setAttribute('font-family', 'monospace');
+  const accSym = acc === '#' ? '♯' : acc === 'b' ? '♭' : '';
+  lbl.textContent = '';
+  svgEl.appendChild(lbl);
+}
+
+function mkLine(parent, x1, y1, x2, y2, stroke, sw) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const l = document.createElementNS(ns, 'line');
+  l.setAttribute('x1',x1); l.setAttribute('y1',y1);
+  l.setAttribute('x2',x2); l.setAttribute('y2',y2);
+  l.setAttribute('stroke',stroke); l.setAttribute('stroke-width',sw);
+  parent.appendChild(l);
+}
+
+// ============================================================
+//  NOTE INPUT STATE
+// ============================================================
+const NS = {}; // NS[staffId] = [{uid, letter, acc, octaveAdj}]
+let uid_ctr = 0;
+const activeAcc = {}; // staffId → '' | '#' | 'b'
+
+function initNI(staffId) {
+  NS[staffId] = [];
+  activeAcc[staffId] = '';
+}
+
+function addNote(staffId, letter) {
+  NS[staffId].push({ uid: uid_ctr++, letter, acc: activeAcc[staffId] || '', octaveAdj: 0 });
+  refreshNI(staffId);
+}
+
+function delNote(staffId, uid) {
+  NS[staffId] = NS[staffId].filter(n => n.uid !== uid);
+  refreshNI(staffId);
+}
+
+function changeOctave(staffId, uid, delta) {
+  const n = NS[staffId].find(n => n.uid === uid);
+  if (!n) return;
+  const newAdj = (n.octaveAdj || 0) + delta;
+  // Limit range to keep on visible staff
+  if (newAdj < -2 || newAdj > 2) return;
+  n.octaveAdj = newAdj;
+  refreshNI(staffId);
+}
+
+function undoLast(staffId) {
+  NS[staffId].pop();
+  refreshNI(staffId);
+}
+
+function clearAll(staffId) {
+  NS[staffId] = [];
+  refreshNI(staffId);
+}
+
+function refreshNI(staffId) {
+  const chipsEl = document.getElementById('chips-' + staffId);
+  if (chipsEl) {
+    chipsEl.innerHTML = '';
+    const notes = NS[staffId];
+    if (notes.length === 0) {
+      const e = document.createElement('span');
+      e.className = 'chip-empty'; e.textContent = 'טרם הוזנו צלילים';
+      chipsEl.appendChild(e);
+    } else {
+      notes.forEach(n => chipsEl.appendChild(makeChip(staffId, n)));
+    }
+  }
+  const svgEl = document.getElementById('staff-' + staffId);
+  if (svgEl) drawStaff(svgEl, NS[staffId]);
+}
+
+function makeChip(staffId, note) {
+  const accSym = note.acc === '#' ? '♯' : note.acc === 'b' ? '♭' : '';
+  const octLabel = note.octaveAdj > 0 ? '+'+ note.octaveAdj : note.octaveAdj < 0 ? String(note.octaveAdj) : '';
+
+  const chip = document.createElement('span');
+  chip.className = 'chip';
+
+  const nameEl = document.createElement('span');
+  nameEl.className = 'chip-name';
+  nameEl.textContent = note.letter + accSym;
+  chip.appendChild(nameEl);
+
+  if (octLabel) {
+    const octEl = document.createElement('span');
+    octEl.className = 'chip-oct';
+    octEl.textContent = octLabel;
+    chip.appendChild(octEl);
+  }
+
+  // Up arrow
+  const upBtn = document.createElement('button');
+  upBtn.className = 'chip-up'; upBtn.textContent = '▲'; upBtn.title = 'אוקטבה למעלה';
+  upBtn.onclick = () => changeOctave(staffId, note.uid, 1);
+  chip.appendChild(upBtn);
+
+  // Down arrow
+  const dnBtn = document.createElement('button');
+  dnBtn.className = 'chip-dn'; dnBtn.textContent = '▼'; dnBtn.title = 'אוקטבה למטה';
+  dnBtn.onclick = () => changeOctave(staffId, note.uid, -1);
+  chip.appendChild(dnBtn);
+
+  // Delete
+  const delBtn = document.createElement('button');
+  delBtn.className = 'chip-del'; delBtn.textContent = '×'; delBtn.title = 'מחק';
+  delBtn.onclick = () => delNote(staffId, note.uid);
+  chip.appendChild(delBtn);
+
+  return chip;
+}
+
+// ============================================================
+//  BUILD NOTE INPUT WIDGET
+// ============================================================
+function buildNI(staffId, container) {
+  initNI(staffId);
+
+  // Accidental row
+  const accRow = document.createElement('div');
+  accRow.className = 'ni-row';
+  accRow.innerHTML = '<span class="ni-label">סימן:</span>';
+  [['♮','',''],['♯','#','sharp'],['♭','b','flat']].forEach(([sym,val,cls]) => {
+    const b = document.createElement('button');
+    b.className = 'abtn ' + cls + (val === '' ? ' active' : '');
+    b.textContent = sym;
+    b.onclick = () => {
+      activeAcc[staffId] = val;
+      accRow.querySelectorAll('.abtn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    };
+    accRow.appendChild(b);
+  });
+  container.appendChild(accRow);
+
+  // Letter row
+  const letRow = document.createElement('div');
+  letRow.className = 'ni-row';
+  letRow.innerHTML = '<span class="ni-label">צליל:</span>';
+  ['C','D','E','F','G','A','B'].forEach(letter => {
+    const b = document.createElement('button');
+    b.className = 'lbtn'; b.textContent = letter;
+    b.onclick = () => addNote(staffId, letter);
+    letRow.appendChild(b);
+  });
+  container.appendChild(letRow);
+
+  // Chips
+  const chips = document.createElement('div');
+  chips.className = 'chips'; chips.id = 'chips-' + staffId;
+  const emp = document.createElement('span');
+  emp.className = 'chip-empty'; emp.textContent = 'טרם הוזנו צלילים';
+  chips.appendChild(emp);
+  container.appendChild(chips);
+
+  // Actions
+  const acts = document.createElement('div');
+  acts.className = 'ni-actions';
+  const undo = document.createElement('button'); undo.className='ubtn'; undo.textContent='← ביטול';
+  undo.onclick = () => undoLast(staffId);
+  const clr = document.createElement('button'); clr.className='cbtn'; clr.textContent='נקה הכל';
+  clr.onclick = () => clearAll(staffId);
+  acts.appendChild(undo); acts.appendChild(clr);
+  container.appendChild(acts);
+}
+
+// ============================================================
+//  TASK DATA
+// ============================================================
+const TASK_GROUPS = [
+  { label:'א', title:'D Major ו-D Natural Minor', pts:'3 נקודות', tasks:[
+    {id:'t01', title:'דרגה <b>VII°</b> בסולם <b>רה מז׳ור (D Major)</b>',
+     exp:['C#','E','G'], bass:'C#', inv:0, name:'C♯dim',
+     expl:'C♯–E–G. טרצה קטנה (C♯→E) + קווינטה מוקטנת (C♯→G).'},
+    {id:'t02', title:'דרגה <b>♭VII</b> בסולם <b>רה מינור טבעי (D Natural Minor)</b>',
+     exp:['C','E','G'], bass:'C', inv:0, name:'C Major',
+     expl:'C–E–G. D מינור טבעי: D E F G A B♭ C → ♭VII = C Major.'},
+    {id:'t03', title:'דרגה <b>V⁷</b> בסולם <b>רה מז׳ור (D Major)</b> — <b style="color:#b45309">מצב יסודי</b>',
+     exp:['A','C#','E','G'], bass:'A', inv:0, name:'A⁷',
+     expl:'A–C♯–E–G. הדומיננטה השביעית במצב יסודי: A בבסיס.'},
+  ]},
+  { label:'ב', title:'G Major — כולל היפוכים', pts:'5 נקודות', tasks:[
+    {id:'t04', title:'דרגה <b>V</b> בסולם <b>סול מז׳ור (G Major)</b>',
+     exp:['D','F#','A'], bass:'D', inv:0, name:'D Major',
+     expl:'D–F♯–A. G Major: G A B C D E F♯ → V = D Major.'},
+    {id:'t05', title:'דרגה <b>III</b> בסולם <b>סול מז׳ור (G Major)</b>',
+     exp:['B','D','F#'], bass:'B', inv:0, name:'Bm',
+     expl:'B–D–F♯. דרגה III בסולם מג׳ור היא תמיד מינור.'},
+    {id:'t06',
+     title:'דרגה <b>IV⁶</b> בסולם <b>סול מז׳ור (G Major)</b> — <b style="color:#b45309">סקסטאקורד</b> (היפוך ראשון)',
+     exp:['C','E','G'], bass:'E', inv:1, invName:'סקסטאקורד', name:'C/E (IV⁶)',
+     expl:'C–E–G בהיפוך ראשון: E (טרצה) בבסיס.'},
+    {id:'t07',
+     title:'דרגה <b>I⁶⁄₄</b> בסולם <b>סול מז׳ור (G Major)</b> — <b style="color:#b45309">קוורטסקסט</b> (היפוך שני)',
+     exp:['G','B','D'], bass:'D', inv:2, invName:'קוורטסקסט', name:'G/D (I⁶⁄₄)',
+     expl:'G–B–D בהיפוך שני: D (קווינטה) בבסיס.'},
+    {id:'t07b',
+     title:'דרגה <b>V⁶₅</b> בסולם <b>סול מז׳ור (G Major)</b> — <b style="color:#b45309">קווינטסקסט</b> (היפוך 1 של V⁷)',
+     exp:['D','F#','A','C'], bass:'F#', inv:1, invName:'קווינטסקסט', name:'D⁷/F♯ (V⁶₅)',
+     expl:'D–F♯–A–C בהיפוך ראשון: F♯ (טרצה) בבסיס.'},
+    {id:'t07c',
+     title:'דרגה <b>V⁴₃</b> בסולם <b>סול מז׳ור (G Major)</b> — <b style="color:#b45309">טרצקוורט</b> (היפוך 2 של V⁷)',
+     exp:['D','F#','A','C'], bass:'A', inv:2, invName:'טרצקוורט', name:'D⁷/A (V⁴₃)',
+     expl:'D–F♯–A–C בהיפוך שני: A (קווינטה) בבסיס.'},
+    {id:'t07d',
+     title:'דרגה <b>V²</b> בסולם <b>סול מז׳ור (G Major)</b> — <b style="color:#b45309">סקונדה קורד</b> (היפוך 3 של V⁷)',
+     exp:['D','F#','A','C'], bass:'C', inv:3, invName:'סקונדה קורד', name:'D⁷/C (V²)',
+     expl:'D–F♯–A–C בהיפוך שלישי: C (שביעית) בבסיס.'},
+  ]},
+  { label:'ג', title:'E Major ו-B Major', pts:'4 נקודות', tasks:[
+    {id:'t08', title:'דרגה <b>IV</b> בסולם <b>מי מז׳ור (E Major)</b>',
+     exp:['A','C#','E'], bass:'A', inv:0, name:'A Major',
+     expl:'A–C♯–E. E Major: E F♯ G♯ A B C♯ D♯ → IV = A Major.'},
+    {id:'t09', title:'דרגה <b>VI</b> בסולם <b>מי מז׳ור (E Major)</b>',
+     exp:['C#','E','G#'], bass:'C#', inv:0, name:'C♯m',
+     expl:'C♯–E–G♯. דרגה VI בסולם מג׳ור היא תמיד מינור.'},
+    {id:'t10', title:'דרגה <b>II</b> בסולם <b>מי מז׳ור (E Major)</b>',
+     exp:['F#','A','C#'], bass:'F#', inv:0, name:'F♯m',
+     expl:'F♯–A–C♯. דרגה II בסולם מג׳ור היא תמיד מינור.'},
+    {id:'t11', title:'דרגה <b>VII°</b> בסולם <b>סי מז׳ור (B Major)</b>',
+     exp:['A#','C#','E'], bass:'A#', inv:0, name:'A♯dim',
+     expl:'A♯–C♯–E. B Major: B C♯ D♯ E F♯ G♯ A♯ → VII° = A♯dim.'},
+  ]},
+  { label:'ד', title:'סולמות מינור טבעי', pts:'3 נקודות', tasks:[
+    {id:'t12', title:'דרגה <b>IV</b> בסולם <b>לה מינור טבעי (A Natural Minor)</b>',
+     exp:['D','F','A'], bass:'D', inv:0, name:'Dm',
+     expl:'D–F–A. A מינור: A B C D E F G → IV = Dm.'},
+    {id:'t13', title:'דרגה <b>II°</b> בסולם <b>רה מינור טבעי (D Natural Minor)</b>',
+     exp:['E','G','Bb'], bass:'E', inv:0, name:'Edim',
+     expl:'E–G–B♭. D מינור: D E F G A B♭ C → II° = Edim.'},
+    {id:'t14', title:'דרגה <b>♭VI</b> בסולם <b>לה מינור טבעי (A Natural Minor)</b>',
+     exp:['F','A','C'], bass:'F', inv:0, name:'F Major',
+     expl:'F–A–C. A מינור → ♭VI = F Major.'},
+  ]},
+  { label:'ה', title:'סולמות עם במולים — B♭, E♭, A♭, D♭, G♭', pts:'5 נקודות', tasks:[
+    {id:'t15', title:'דרגה <b>V</b> בסולם <b>סי במול מז׳ור (B♭ Major)</b>',
+     exp:['F','A','C'], bass:'F', inv:0, name:'F Major',
+     expl:'F–A–C. B♭ Major: B♭ C D E♭ F G A → V = F Major.'},
+    {id:'t16', title:'דרגה <b>IV</b> בסולם <b>סי במול מז׳ור (B♭ Major)</b>',
+     exp:['Eb','G','Bb'], bass:'Eb', inv:0, name:'E♭ Major',
+     expl:'E♭–G–B♭. B♭ Major → IV = E♭ Major.'},
+    {id:'t17', title:'דרגה <b>VII°</b> בסולם <b>סי במול מז׳ור (B♭ Major)</b>',
+     exp:['A','C','Eb'], bass:'A', inv:0, name:'Adim',
+     expl:'A–C–E♭. B♭ Major → VII° = Adim.'},
+    {id:'t18', title:'דרגה <b>V</b> בסולם <b>מי במול מז׳ור (E♭ Major)</b>',
+     exp:['Bb','D','F'], bass:'Bb', inv:0, name:'B♭ Major',
+     expl:'B♭–D–F. E♭ Major: E♭ F G A♭ B♭ C D → V = B♭ Major.'},
+    {id:'t19', title:'דרגה <b>II</b> בסולם <b>מי במול מז׳ור (E♭ Major)</b>',
+     exp:['F','Ab','C'], bass:'F', inv:0, name:'Fm',
+     expl:'F–A♭–C. E♭ Major → II = Fm.'},
+    {id:'t20', title:'דרגה <b>IV</b> בסולם <b>לה במול מז׳ור (A♭ Major)</b>',
+     exp:['Db','F','Ab'], bass:'Db', inv:0, name:'D♭ Major',
+     expl:'D♭–F–A♭. A♭ Major: A♭ B♭ C D♭ E♭ F G → IV = D♭ Major.'},
+    {id:'t21', title:'דרגה <b>VI</b> בסולם <b>לה במול מז׳ור (A♭ Major)</b>',
+     exp:['F','Ab','C'], bass:'F', inv:0, name:'Fm',
+     expl:'F–A♭–C. A♭ Major → VI = Fm.'},
+    {id:'t22', title:'דרגה <b>V</b> בסולם <b>רה במול מז׳ור (D♭ Major)</b>',
+     exp:['Ab','C','Eb'], bass:'Ab', inv:0, name:'A♭ Major',
+     expl:'A♭–C–E♭. D♭ Major: D♭ E♭ F G♭ A♭ B♭ C → V = A♭ Major.'},
+    {id:'t23', title:'דרגה <b>VII°</b> בסולם <b>רה במול מז׳ור (D♭ Major)</b>',
+     exp:['C','Eb','Gb'], bass:'C', inv:0, name:'Cdim',
+     expl:'C–E♭–G♭. D♭ Major → VII° = Cdim.'},
+    {id:'t24', title:'דרגה <b>V</b> בסולם <b>סול במול מז׳ור (G♭ Major)</b>',
+     exp:['Db','F','Ab'], bass:'Db', inv:0, name:'D♭ Major',
+     expl:'D♭–F–A♭. G♭ Major: G♭ A♭ B♭ C♭ D♭ E♭ F → V = D♭ Major.'},
+  ]},
+];
+
+// ============================================================
+//  BUILD TASKS DYNAMICALLY
+// ============================================================
+function buildTasks() {
+  const container = document.getElementById('tasks-container');
+  if (!container) return;
+
+  TASK_GROUPS.forEach(group => {
+    const subQ = document.createElement('div');
+    subQ.className = 'sub-q';
+
+    const head = document.createElement('div');
+    head.className = 'sub-q-head';
+    head.innerHTML = `<span class="sub-ltr">${group.label}</span>${group.title}<span class="pts-sm">${group.pts}</span>`;
+    subQ.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className = 'sub-q-body';
+
+    group.tasks.forEach((task, i) => {
+      const taskDiv = document.createElement('div');
+      taskDiv.className = 'task';
+
+      taskDiv.innerHTML = `
+        <div class="task-num">${i + 1 + group.tasks.indexOf(task)}</div>
+        <div class="task-title">${task.title}</div>
+        <div class="ans-area">
+          <div class="ans-lbl">📝 הזינו צלילים — בחרו סימן ולאחר מכן לחצו על שם הצליל</div>
+          <div id="ni-${task.id}"></div>
+          <div class="staff-outer"><svg id="staff-${task.id}" class="staff-svg"></svg></div>
+        </div>
+        <div class="chk-row">
+          <button class="chk-btn" onclick="checkTask('${task.id}')">בדקו תשובה</button>
+          <button class="play-btn" id="play-${task.id}" onclick="playStaff('${task.id}')">▶ נגן</button>
+          <div class="fb" id="fb-${task.id}"></div>
+        </div>`;
+
+      body.appendChild(taskDiv);
+    });
+
+    subQ.appendChild(body);
+    container.appendChild(subQ);
+  });
+
+  // Now init all note inputs and staves
+  TASK_GROUPS.forEach(group => {
+    group.tasks.forEach(task => {
+      const niContainer = document.getElementById('ni-' + task.id);
+      if (niContainer) buildNI(task.id, niContainer);
+      const svgEl = document.getElementById('staff-' + task.id);
+      if (svgEl) drawStaff(svgEl, []);
+    });
+  });
+}
+
+// Fix task-num to be sequential across all groups
+function fixTaskNumbers() {
+  let n = 1;
+  document.querySelectorAll('.task-num').forEach(el => {
+    el.textContent = n + '.';
+    n++;
+  });
+}
+
+
+// ============================================================
+//  WEB AUDIO — PLAY CHORD
+// ============================================================
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx || audioCtx.state === 'closed') {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// Map note letter + accidental + octave → MIDI note number
+// Octave 4: C4=60, D4=62, E4=64, F4=65, G4=67, A4=69, B4=71
+const MIDI_BASE = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+function noteToMidi(letter, acc, octave) {
+  let midi = 12 * (octave + 1) + MIDI_BASE[letter];
+  if (acc === '#') midi += 1;
+  if (acc === 'b') midi -= 1;
+  return midi;
+}
+
+// Staff position → octave
+// pos 0=F5, 1=E5, 2=D5, 3=C5, 4=B4, 5=A4, 6=G4, 7=F4, 8=E4(bottom line)
+// 9=D4, 10=C4, with octaveAdj shifting by 7 positions
+const POS_OCTAVE = {B:4, A:4, G:4, F:4, E:4, D:4, C:4};
+function staffPosToOctave(letter, octaveAdj) {
+  // Default octave for each letter on the staff
+  const defaultOct = {C:4, D:4, E:4, F:4, G:4, A:4, B:4};
+  // Adjust: octaveAdj=1 means one octave higher on staff = +1 octave in pitch
+  return defaultOct[letter] + (octaveAdj || 0);
+}
+
+// Piano-like tone: fundamental + harmonics + quick decay
+function playNote(midi, startTime, duration, ctx, masterGain) {
+  const freq = 440 * Math.pow(2, (midi - 69) / 12);
+  const harmonics = [1, 2, 3, 4, 5, 6];
+  const amps     = [1, 0.5, 0.25, 0.12, 0.06, 0.03];
+
+  harmonics.forEach((h, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq * h;
+    gain.gain.setValueAtTime(0, startTime);
+    gain.gain.linearRampToValueAtTime(amps[i] * 0.3, startTime + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  });
+}
+
+function playStaff(staffId) {
+  const notes = NS[staffId] || [];
+  if (notes.length === 0) return;
+
+  const btn = document.getElementById('play-' + staffId);
+  if (btn) { btn.classList.add('playing'); btn.textContent = '⏹ מנגן…'; }
+
+  const ctx = getAudioCtx();
+  const masterGain = ctx.createGain();
+  masterGain.gain.value = 0.6;
+  masterGain.connect(ctx.destination);
+
+  // Sort by staff position (lowest pitch first)
+  const sorted = [...notes]
+    .filter(n => BASE_POS[n.letter] !== undefined)
+    .sort((a, b) => staffPos(b.letter, b.octaveAdj) - staffPos(a.letter, a.octaveAdj));
+
+  const now = ctx.currentTime + 0.05;
+  const arpDelay = 0.08; // seconds between notes in arpeggio
+  const chordDur = 2.2;
+
+  // Play arpeggiated (low→high), then hold as chord
+  sorted.forEach((n, i) => {
+    const midi = noteToMidi(n.letter, n.acc, staffPosToOctave(n.letter, n.octaveAdj));
+    const t = now + i * arpDelay;
+    playNote(midi, t, chordDur, ctx, masterGain);
+  });
+
+  const totalTime = now + sorted.length * arpDelay + chordDur;
+  const timeoutMs = (totalTime - ctx.currentTime) * 1000;
+  setTimeout(() => {
+    if (btn) { btn.classList.remove('playing'); btn.textContent = '▶ נגן'; }
+  }, timeoutMs);
+}
+
+// ============================================================
+//  CHECKING
+// ============================================================
+const ENHAR = {
+  'C#':'Db','Db':'C#','D#':'Eb','Eb':'D#','F#':'Gb','Gb':'F#',
+  'G#':'Ab','Ab':'G#','A#':'Bb','Bb':'A#','E#':'F','F':'E#','B#':'C','Cb':'B'
+};
+
+function norm(n) {
+  return n.toUpperCase().replace('♯','#').replace('♭','b').replace('♮','');
+}
+function noteEq(placed, expected) {
+  const p = norm(placed); const e = norm(expected);
+  return p === e || ENHAR[p] === e;
+}
+
+function checkTask(taskId) {
+  let taskData = null;
+  TASK_GROUPS.forEach(g => g.tasks.forEach(t => { if (t.id === taskId) taskData = t; }));
+  if (!taskData) return;
+
+  const notes = NS[taskId] || [];
+  const fb = document.getElementById('fb-' + taskId);
+  if (!fb) return;
+
+  if (notes.length < taskData.exp.length) {
+    fb.className = 'fb info';
+    fb.textContent = `הזנתם ${notes.length} צלילים מתוך ${taskData.exp.length} הנדרשים.`;
+    return;
+  }
+
+  // Sort notes by STAFF POSITION (highest pos number = lowest pitch = bass)
+  const sorted = [...notes].sort((a, b) =>
+    staffPos(b.letter, b.octaveAdj) - staffPos(a.letter, a.octaveAdj)
+  );
+
+  const placedNames = sorted.map(n => n.letter + (n.acc || ''));
+  const displayNames = placedNames.map(n => n.replace('#','♯').replace('b','♭')).join(' – ');
+
+  // Check all required note names are present (pitch-class only, ignore octave)
+  const missing = taskData.exp.filter(e => !placedNames.some(p => noteEq(p, e)));
+  if (missing.length > 0) {
+    fb.className = 'fb err';
+    fb.innerHTML = `✗ לא מדויק. ${taskData.expl}<br>הזנתם (מנמוך לגבוה): <b>${displayNames || '—'}</b>`;
+    return;
+  }
+
+  markDone();
+
+  // All note names correct — check that the lowest note on the staff = required bass
+  const lowestNote = placedNames[0];  // sorted: index 0 = lowest pitch on staff
+  const bassCorrect = taskData.bass ? noteEq(lowestNote, taskData.bass) : true;
+
+  if (bassCorrect) {
+    fb.className = 'fb ok';
+    fb.innerHTML = `✓ נכון! <b>${taskData.name}</b>: ${taskData.expl}`;
+  } else {
+    fb.className = 'fb partial';
+    const invMsg = (taskData.inv === 0)
+      ? `½ חצי ניקוד — שמות הצלילים נכונים, אך <b>הצליל השורש אינו הנמוך ביותר בחמשה</b>. במצב יסודי, השורש חייב להיות הצליל הנמוך ביותר.`
+      : `½ חצי ניקוד — שמות הצלילים נכונים, אך <b>מצב ההיפוך לא מדויק</b>.`;
+    fb.innerHTML = invMsg;
+  }
+}
+
+// ============================================================
+//  MC
+// ============================================================
+const mcSel = {};
+const mcAttempts = {};
+function selMC(btn, qid) {
+  // Don't allow selection if already locked (2nd wrong attempt done)
+  if (mcAttempts[qid] >= 2) return;
+  btn.closest('.mc-list').querySelectorAll('.mc-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  mcSel[qid] = btn.getAttribute('data-val');
+}
+function chkMC(qid, correct, expl) {
+  const chosen = mcSel[qid];
+  const fb = document.getElementById('fb-' + qid);
+  if (!chosen) { fb.className='fb info'; fb.textContent='אנא בחרו תשובה.'; return; }
+  if (!mcAttempts[qid]) mcAttempts[qid] = 0;
+
+  if (chosen === correct) {
+    // Lock all options
+    lockMC(qid, correct);
+    markDone();
+    fb.className='fb ok'; fb.innerHTML='✓ נכון! '+expl;
+    return;
+  }
+
+  // Wrong answer
+  mcAttempts[qid]++;
+  // Mark selected as wrong temporarily
+  document.querySelectorAll('.mc-opt').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    if (!oc.includes(`'${qid}'`)) return;
+    if (btn.getAttribute('data-val') === chosen) btn.classList.add('wrong');
+  });
+
+  if (mcAttempts[qid] < 2) {
+    // First wrong — allow retry
+    fb.className='fb info';
+    fb.innerHTML='✗ לא נכון. נסו שנית!';
+    mcSel[qid] = null;  // reset selection
+    setTimeout(() => {
+      document.querySelectorAll('.mc-opt').forEach(btn => {
+        const oc = btn.getAttribute('onclick') || '';
+        if (!oc.includes(`'${qid}'`)) return;
+        btn.classList.remove('wrong','selected');
+      });
+    }, 800);
+  } else {
+    // Second wrong — lock and reveal
+    lockMC(qid, correct);
+    markDone();
+    fb.className='fb err'; fb.innerHTML='✗ התשובה הנכונה: '+expl;
+  }
+}
+function lockMC(qid, correct) {
+  document.querySelectorAll('.mc-opt').forEach(btn => {
+    const oc = btn.getAttribute('onclick') || '';
+    if (!oc.includes(`'${qid}'`)) return;
+    btn.disabled = true;
+    if (btn.getAttribute('data-val') === correct) btn.classList.add('correct');
+  });
+}
+
+function saveTable() {
+  const fb = document.getElementById('fb-table');
+  markDone();
+  fb.className='fb ok'; fb.textContent='✓ תשובותיכם נשמרו — ייבדקו ע"י המורה.';
+}
+
+function saveOpen(fbId, textId) {
+  const val = document.getElementById(textId)?.value.trim();
+  const fb = document.getElementById(fbId);
+  if (!val || val.length < 15) { fb.className='fb info'; fb.textContent='אנא כתבו תשובה מפורטת יותר.'; return; }
+  markDone();
+  fb.className='fb ok'; fb.textContent='✓ תשובתכם נשמרה — תיבדק ע"י המורה.';
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+const pages = document.querySelectorAll('.exam-page');
+let cur = 0;
+const doneSet = new Set();
+
+function markDone() {
+  doneSet.add(cur);
+  document.getElementById('nav-item-' + cur)?.classList.add('done');
+}
+
+function buildNav() {
+  const wrap = document.getElementById('nav-wrap');
+  const labels = ['שאלה 7','שאלה 8','שאלה 9','הגשה'];
+  const subs   = ['אקורדים','טבלה','ניתוח','הגשה'];
+  const ns = 'http://www.w3.org/2000/svg';
+
+  pages.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'nav-item' + (i === 0 ? ' active' : '');
+    d.id = 'nav-item-' + i;
+    d.onclick = () => goTo(i);
+
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'nav-mini'); svg.setAttribute('viewBox', '0 0 54 25');
+    for (let l = 0; l < 5; l++) {
+      const ln = document.createElementNS(ns, 'line');
+      ln.setAttribute('x1','0'); ln.setAttribute('x2','54');
+      const y = 2 + l * 5.5;
+      ln.setAttribute('y1', y); ln.setAttribute('y2', y);
+      ln.setAttribute('stroke','#475569'); ln.setAttribute('stroke-width','0.8');
+      svg.appendChild(ln);
+    }
+    const ct = document.createElementNS(ns, 'text');
+    ct.setAttribute('x','0'); ct.setAttribute('y','24');
+    ct.setAttribute('font-size','20'); ct.setAttribute('fill','#64748b');
+    ct.setAttribute('font-family',"'Noto Sans Symbols 2','Segoe UI Symbol','Apple Symbols',serif");
+    ct.textContent = '𝄞';
+    svg.appendChild(ct);
+
+    const nn = document.createElement('div'); nn.className='nav-num'; nn.textContent=labels[i];
+    const ns2 = document.createElement('div'); ns2.className='nav-name'; ns2.textContent=subs[i];
+    d.appendChild(svg); d.appendChild(nn); d.appendChild(ns2);
+    wrap.appendChild(d);
+  });
+}
+
+function goTo(i) {
+  if (i < 0 || i >= pages.length) return;
+  pages[cur].classList.remove('active');
+  document.getElementById('nav-item-' + cur)?.classList.remove('active');
+  cur = i;
+  pages[cur].classList.add('active');
+  document.getElementById('nav-item-' + cur)?.classList.add('active');
+  const pd = pages[cur];
+  const qn = pd.getAttribute('data-q');
+  document.getElementById('q-badge').textContent = qn ? 'שאלה ' + qn : 'הגשה';
+  document.getElementById('q-bar-text').textContent = pd.getAttribute('data-title');
+  const pts = pd.getAttribute('data-pts');
+  document.getElementById('q-pts').textContent = pts ? pts + ' נקודות' : '';
+  document.getElementById('q-panel').scrollTop = 0;
+  if (i === pages.length - 1) buildSummary();
+}
+function navDir(d) { goTo(cur + d); }
+
+// ============================================================
+//  SUBMIT + PDF
+// ============================================================
+function buildSummary() {
+  const sn = document.getElementById('s-name')?.value.trim() || '(לא הוזן)';
+  const sc = document.getElementById('s-class')?.value.trim() || '—';
+  document.getElementById('submit-summary').innerHTML = `
+    <b>תלמיד/ה:</b> ${sn} &nbsp;·&nbsp; כיתה ${sc}<br>
+    שאלה 7 — כתיבת אקורדים: ${doneSet.has(0)?'✅ הוגשה':'⚠️ טרם הוגשה'}<br>
+    שאלה 8 — טבלת דרגות: ${doneSet.has(1)?'✅ הוגשה':'⚠️ טרם הוגשה'}<br>
+    שאלה 9 — ניתוח הרמוני: ${doneSet.has(2)?'✅ הוגשה':'⚠️ טרם הוגשה'}
+  `;
+}
+
+function doSubmit() {
+  const sn = document.getElementById('s-name')?.value.trim();
+  if (!sn) { alert('אנא הזינו שם לפני הסימון.'); return; }
+  markDone();
+  document.getElementById('submit-result').innerHTML = `
+    <div style="background:#dcfce7;border:2px solid #16a34a;border-radius:8px;padding:16px;text-align:right">
+      <b style="color:#15803d;font-size:1rem">✅ המבחן סומן כהוגש!</b><br>
+      <span style="color:#166534;font-size:0.83rem">תלמיד/ה: ${sn} &nbsp;·&nbsp; ${doneSet.size} מתוך 3 שאלות הוגשו.</span><br>
+      <small style="color:#6b7280">כעת לחצו על כפתור ה-PDF להורדת המסמך.</small>
+    </div>`;
+}
+
+function doPrint() {
+  const sn = document.getElementById('s-name')?.value.trim() || '—';
+  const sc = document.getElementById('s-class')?.value.trim() || '—';
+  document.getElementById('print-student-info').textContent =
+    `שם: ${sn}    כיתה: ${sc}    תאריך: ${new Date().toLocaleDateString('he-IL')}`;
+  window.print();
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+window.addEventListener('load', () => {
+  buildTasks();
+  fixTaskNumbers();
+  buildNav();
+});
+</script>
+</body>
+</html>
